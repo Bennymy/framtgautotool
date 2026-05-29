@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FarmTG 自动农场控制台</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">FarmTG Assistant</p>
+          <h1>自动农场控制台</h1>
+        </div>
+        <button class="icon-button" id="refreshButton" type="button" aria-label="刷新农场状态" title="刷新农场状态">
+          <span aria-hidden="true">↻</span>
+        </button>
+      </header>
+
+      <section class="status-band" aria-label="账户概览">
+        <div>
+          <span class="label">金币</span>
+          <strong id="coinCount">--</strong>
+        </div>
+        <div>
+          <span class="label">经验</span>
+          <strong id="expCount">--</strong>
+        </div>
+        <div>
+          <span class="label">自动状态</span>
+          <strong id="assistantState">未开启</strong>
+        </div>
+      </section>
+
+      <section class="layout">
+        <div class="panel farm-panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Plots</p>
+              <h2>地块状态</h2>
+            </div>
+            <span class="pill" id="nextRun">下次检查：--</span>
+          </div>
+          <div class="farm-grid" id="farmGrid" aria-label="农场地块"></div>
+        </div>
+
+        <aside class="panel controls-panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Automation</p>
+              <h2>托管设置</h2>
+            </div>
+          </div>
+
+          <div class="auth-box">
+            <div>
+              <span class="label">授权状态</span>
+              <strong id="authState">未授权</strong>
+              <small id="authUser">--</small>
+              <small id="gameTokenState">游戏 token：未设置</small>
+            </div>
+            <div class="auth-actions">
+              <button class="secondary-button" id="authorizeButton" type="button">授权自动农场</button>
+              <button class="secondary-button" id="gameTokenButton" type="button">设置游戏 token</button>
+            </div>
+          </div>
+
+          <form id="settingsForm" class="settings-form">
+            <label>
+              <span>补种作物</span>
+              <select id="cropSelect">
+                <option value="radish">白萝卜</option>
+                <option value="carrot">胡萝卜</option>
+              </select>
+            </label>
+
+            <label>
+              <span>检查间隔</span>
+              <select id="intervalSelect">
+                <option value="30" selected>30 秒</option>
+                <option value="60">60 秒</option>
+                <option value="180">3 分钟</option>
+                <option value="300">5 分钟</option>
+                <option value="600">10 分钟</option>
+              </select>
+            </label>
+
+            <label class="switch-row">
+              <span>成熟后自动收菜</span>
+              <input id="autoHarvest" type="checkbox" checked />
+            </label>
+
+            <label class="switch-row">
+              <span>空地自动补种</span>
+              <input id="autoPlant" type="checkbox" checked />
+            </label>
+
+            <button class="primary-button" id="toggleAssistant" type="submit">开启自动托管</button>
+          </form>
+        </aside>
+      </section>
+
+      <section class="panel log-panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Logs</p>
+            <h2>执行日志</h2>
+          </div>
+        </div>
+        <ol id="logList" class="log-list" aria-live="polite"></ol>
+      </section>
+    </main>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
